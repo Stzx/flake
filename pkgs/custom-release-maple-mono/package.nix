@@ -18,7 +18,7 @@ let
     }:
     stdenvNoCC.mkDerivation rec {
       inherit pname;
-      version = "1790864877"; # 8.0-beta.3
+      version = "1795689826"; # 8.0-beta.4
       src = fetchurl {
         url = "https://github.com/Stzx/Maple-font/releases/download/v${version}/${pname}.zip";
         inherit hash;
