@@ -14,6 +14,8 @@
       config = mkIf config.wm.isNiri (
         lib.mkMerge [
           {
+            services.bootvine.enable = true;
+
             programs.niri = {
               enable = true;
               useNautilus = lib.mkDefault false;
@@ -133,6 +135,7 @@
 
             include "includes/input.kdl"
             input {
+
             ${cfg.input}
             }
 

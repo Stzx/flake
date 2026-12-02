@@ -42,6 +42,7 @@ in
   ];
 
   environment.shellAliases = rec {
+    cls = "clear";
     nm-geo = "sudo nmap -n -sn -Pn --traceroute --script traceroute-geolocation";
     nm-kml = "${nm-geo} --script-args traceroute-geolocation.kmlfile=/tmp/geo.kml";
   };

@@ -1,6 +1,6 @@
 // non-floating
 window-rule {
-    match app-id=r#"steam"#
+    match app-id="steam"
 
     exclude title="^notificationtoasts"
 
@@ -9,6 +9,7 @@ window-rule {
 }
 
 window-rule {
+    match app-id=r#"^[wW]aydroid\.?"#
     match app-id=r#"^(?x:steam_app_2694490|pathofexilesteam.exe)$"#
 
     open-focused true
@@ -18,6 +19,7 @@ window-rule {
 window-rule {
     match app-id="spotify"
     match app-id="^net-globalquake-client-main-Main$" title="^GlobalQuake"
+    match title="^Porthole$"
 
     open-on-workspace "sea"
     open-maximized-to-edges true

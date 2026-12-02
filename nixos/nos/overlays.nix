@@ -54,7 +54,7 @@ in
 
         allowImportFromDerivation = true;
 
-        configfile = ./core/kernel-configuration;
+        configfile = ./core/xanmod-configuration;
         extraMakeFlags = [
           "LLVM=1"
         ];
@@ -106,17 +106,24 @@ in
   );
 
   waybar = prev.waybar.override {
-    evdevSupport = false;
     cavaSupport = false;
-    jackSupport = false;
+    enableManpages = false;
+    gpsSupport = false;
+    upowerSupport = false;
+
+    rfkillSupport = false;
+    wwanSupport = false;
+
     mpdSupport = false;
     mprisSupport = false;
-    rfkillSupport = false;
-    sndioSupport = false;
-    upowerSupport = false;
     withMediaPlayer = false;
 
+    jackSupport = false;
+    sndioSupport = false;
+
     niriSupport = wmCfg.isNiri;
+    umbrielSupport = false;
+    mangoSupport = false;
   };
 
   mpv-unwrapped = prev.mpv-unwrapped.override {

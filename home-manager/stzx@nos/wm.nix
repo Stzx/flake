@@ -12,6 +12,7 @@
     calibre
     # librecad
     libreoffice
+    # xournalpp
 
     qbittorrent
     telegram-desktop
@@ -23,6 +24,7 @@
 
     global-quake-bin
     scrcpy
+    rustdesk-flutter
   ];
 
   programs = {
@@ -56,7 +58,6 @@
     '';
     window-rule = ''
       window-rule {
-          match app-id="^Waydroid$"
           match app-id="^calibre-ebook-viewer$"
 
           open-on-output "DP-2"

@@ -6,17 +6,17 @@
     }:
     {
       environment.systemPackages = with pkgs; [
-        lsb-release
-
         witr
         lsof
         file
 
         tree
         _7zz
-      ];
 
-      networking.firewall.extraPackages = with pkgs; [
+        # bandwhich
+        netwatch
+        # rustnet
+
         dnsutils
         radvd
       ];
@@ -25,6 +25,7 @@
         enable = true;
         settings = {
           shadow_other_users = true;
+          show_program_path = true;
           show_merged_command = true;
           detailed_cpu_time = true;
 
@@ -85,14 +86,30 @@
           };
 
           programs.git.settings = {
-            init.defaultBranch = "main";
+            feature.manyFiles = true;
+
+            core = {
+              commitGraph = true;
+              preloadIndex = true;
+              untrackedCache = true;
+            };
+            # init.defaultBranch = "main";
+
+            pull.rebase = true;
+
             fetch = {
               prune = true;
               pruneTags = true;
             };
-            pull.rebase = true;
+
+            rebase.autoSquash = true;
+
             push.autoSetupRemote = true;
+
             protocol.file.allow = "always";
+
+            # extensions.partialClone = "origin";
+            # remote.origin.partialclonefilter = "blob:none";
           };
 
           home.file.".cargo/config.toml".text = ''

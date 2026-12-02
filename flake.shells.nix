@@ -27,6 +27,9 @@ let
 
       qt6Packages.qtdeclarative
 
+      uv
+      (python3.withPackages (ps: [ ps.requests ]))
+
       nixfmt
 
       treefmt

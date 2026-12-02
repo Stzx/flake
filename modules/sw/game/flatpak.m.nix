@@ -49,6 +49,7 @@
       font' = "${pkgs.custom-release-maple-mono.CN-unhinted}/share/fonts/truetype/MapleMono-CN-Italic.ttf";
 
       # MangoHud/MangoHud.conf
+      # https://github.com/flightlessmango/MangoHud
       mangohud' = pkgs.writeText "MangoHud.conf" ''
         horizontal
         horizontal_stretch=0
@@ -88,7 +89,7 @@
         winesync
         wine_color
 
-        blacklist=Launcher.exe,Games.exe,QtWebEngineProcess.exe
+        blacklist=porthole,Launcher.exe,Games.exe,QtWebEngineProcess.exe
       '';
 
       # MangoHud/presets.conf
@@ -119,6 +120,8 @@
           # 2.x:
           #   - SDL_VIDEODRIVER
           #   - SDL_AUDIODRIVER
+          #
+          # https://github.com/Korthos-Software/low_latency_layer
           "flatpak/overrides/com.valvesoftware.Steam".text = ''
             [Context]
             filesystems=${fs}
@@ -132,9 +135,7 @@
             PROTON_USE_WAYLAND=1
             PROTON_NO_WM_DECORATION=1
             DXVK_HUD=fps,compiler
-          ''
-          + lib.optionalString (!sysCfg.features.gpu.isNVIDIA) ''
-            PROTON_DISABLE_NVAPI=1
+            LOW_LATENCY_LAYER=1
           '';
         };
       };

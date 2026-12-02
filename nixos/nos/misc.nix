@@ -68,7 +68,7 @@ in
 
   services.ollama.enable = false;
 
-  virtualisation.waydroid.enable = false;
+  virtualisation.waydroid.enable = true;
 
   virtualisation.docker.enable = false;
 

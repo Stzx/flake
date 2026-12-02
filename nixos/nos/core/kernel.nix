@@ -44,7 +44,6 @@ in
       # }
     ];
     initrd = {
-      systemd.enable = true;
       includeDefaultModules = false;
       availableKernelModules = mkForce [
         "amdgpu"

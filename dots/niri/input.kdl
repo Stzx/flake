@@ -4,6 +4,7 @@ input {
 
         numlock
     }
-
-    touchpad { off; }
+    mouse {
+        // middle-emulation
+    }
 }

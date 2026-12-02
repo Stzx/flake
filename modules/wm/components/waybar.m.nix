@@ -53,6 +53,7 @@
           systemd = {
             enable = true;
             enableInspect = false;
+            enableDebug = false;
           };
           settings.mainBar = {
             layer = "top";
